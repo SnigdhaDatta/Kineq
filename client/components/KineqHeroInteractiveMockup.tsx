@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   BotMessageSquare,
   CheckCircle2,
-  ChevronDown,
   ChevronUp,
   Copy,
   Facebook,

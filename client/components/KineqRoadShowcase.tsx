@@ -343,60 +343,6 @@ export function KineqRoadShowcase() {
   };
 
   useEffect(() => {
-    if (prefersReduced) return;
-    let cancelled = false;
-    const timers: number[] = [];
-
-    const wait = (ms: number) =>
-      new Promise<void>((resolve) => {
-        const id = window.setTimeout(() => resolve(), ms);
-        timers.push(id);
-      });
-
-    const runFlowCycle = async () => {
-      while (!cancelled) {
-        setCategoryPreview("Watchlist");
-        setFlowDotVisible(false);
-        setFlowDotX(118);
-        await wait(1000);
-        if (cancelled) return;
-
-        setFlowDotVisible(true);
-        await wait(60);
-        if (cancelled) return;
-        setFlowDotX(136);
-        await wait(440);
-        if (cancelled) return;
-
-        setCategoryPreview("Ongoing");
-        setFlowDotVisible(false);
-        setFlowDotX(242);
-        await wait(1000);
-        if (cancelled) return;
-
-        setFlowDotVisible(true);
-        await wait(60);
-        if (cancelled) return;
-        setFlowDotX(260);
-        await wait(440);
-        if (cancelled) return;
-
-        setCategoryPreview("Completed");
-        setFlowDotVisible(false);
-        await wait(1350);
-        if (cancelled) return;
-      }
-    };
-
-    runFlowCycle();
-
-    return () => {
-      cancelled = true;
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [prefersReduced]);
-
-  useEffect(() => {
     if (prefersReduced || !boxEjected) return;
     let cancelled = false;
     const timers: number[] = [];
