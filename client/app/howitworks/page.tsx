@@ -1,62 +1,118 @@
 "use client";
 
+import { useState } from "react";
+import { KineqZigzagSvg } from "@/components/KineqZigzagSvg";
+import { KineqHeroOrbitalBg } from "@/components/KineqHeroOrbitalBg";
+
 const steps = [
   {
     number: "01",
     title: "Create Your Account",
     description:
       "Sign up in seconds. No credit card, no nonsense. Your personalised watchlist is ready instantly.",
-    icon: "👤",
+    kind: "account" as const,
+    bg: "#FEF3C7",
   },
   {
     number: "02",
     title: "Add Titles to Your List",
     description:
-      "Add any drama, anime or show to your list and move it between Watchlist, Ongoing, or Completed.",
-    icon: "📋",
+      "Add any Hollywood series, anime, K-drama, or movie to your list and move it between Watchlist, Ongoing, or Completed.",
+    kind: "list" as const,
+    bg: "#FCE7F3",
   },
   {
     number: "03",
     title: "Organise Your Way",
     description:
-      "Create custom folders inside Completed. Edit , Delete them at any time you want .",
-    icon: "📁",
+      "Create custom folders inside Completed. Edit or delete them at any time you want.",
+    kind: "folder" as const,
+    bg: "#D1FAE5",
   },
   {
     number: "04",
     title: "Ask the AI Chatbot",
     description:
       "Get info on any title, find recommendations, or just ask what to watch next. Instant answers.",
-    icon: "🤖",
+    kind: "bot" as const,
+    bg: "#EDE9FE",
   },
 ];
 
-export default function HowItWorks() {
+function StepInteractiveSvg({
+  kind,
+  active,
+}: {
+  kind: "account" | "list" | "folder" | "bot";
+  active: boolean;
+}) {
+  if (kind === "account") {
+    return (
+      <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+        <circle cx="18" cy="13" r="6" fill="#fff" stroke="#000" strokeWidth="2" />
+        <path d="M7 31 C7 24, 29 24, 29 31" fill="#fff" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+        {active && <circle cx="29" cy="8" r="3" fill="#22C55E" stroke="#000" strokeWidth="1.4" />}
+      </svg>
+    );
+  }
+  if (kind === "list") {
+    return (
+      <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+        <rect x="6" y="5" width="24" height="26" rx="5" fill="#fff" stroke="#000" strokeWidth="2" />
+        <line x1="12" y1="13" x2="24" y2="13" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+        <line x1="12" y1="19" x2="22" y2="19" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+        <line x1="12" y1="25" x2={active ? "25" : "18"} y2="25" stroke="#000" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "folder") {
+    return (
+      <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+        <path
+          d={`M4 ${active ? 9 : 11} H14 L17 ${active ? 12 : 14} H32 V29 H4 Z`}
+          fill="#fff"
+          stroke="#000"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <line x1="4" y1="17" x2="32" y2="17" stroke="#000" strokeWidth="1.8" />
+      </svg>
+    );
+  }
   return (
-    <section className="bg-white py-20 px-4">
+    <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+      <rect x="5" y="9" width="26" height="21" rx="6" fill="#fff" stroke="#000" strokeWidth="2" />
+      <line x1="18" y1="9" x2="18" y2="4" stroke="#000" strokeWidth="2" />
+      <circle cx="18" cy="4" r="2" fill="#000" />
+      <text x="18" y="23" textAnchor="middle" fill="#000" fontSize="9" fontWeight="900" fontFamily="monospace">
+        {active ? "☆▽☆" : "◠‿◠"}
+      </text>
+    </svg>
+  );
+}
+
+export default function HowItWorks() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  return (
+    <section className="relative min-h-screen overflow-hidden bg-[#FAF9F5] px-4 pb-20 pt-28 sm:pt-32">
+      <KineqHeroOrbitalBg showOrbits={false} />
       {/* Section label */}
-      <div className="flex justify-center mb-4">
-        <span className="font-mono text-xs tracking-[0.3em] uppercase border border-black rounded-full px-4 py-1.5 text-black">
+      <div className="relative z-20 flex justify-center mb-4">
+        <span className="font-mono text-xs font-bold tracking-[0.24em] uppercase border-2 border-black bg-[#FEF3C7] rounded-full px-4 py-1.5 text-black shadow-[2px_2px_0px_#000]">
           ✦ See it in action
         </span>
       </div>
 
       {/* Heading */}
-      <h2 className="text-center font-black text-4xl md:text-5xl tracking-tighter text-black mb-2">
+      <h2 className="relative z-20 text-center font-black text-4xl md:text-5xl tracking-tighter text-black mb-1">
         How It Works
       </h2>
-      <svg className="mx-auto mb-12" width="80" height="10" viewBox="0 0 80 10">
-        <polyline
-          points="0,8 10,3 20,8 30,3 40,8 50,3 60,8 70,3 80,8"
-          fill="none"
-          stroke="black"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <div className="relative z-20 mb-10 flex justify-center">
+        <KineqZigzagSvg />
+      </div>
 
-      <div className="max-w-5xl mx-auto flex flex-col gap-16">
+      <div className="relative z-20 max-w-5xl mx-auto flex flex-col gap-16">
         {/* ── Browser Mockup Video ── */}
         <div className="w-full flex justify-center">
           <div
@@ -122,29 +178,42 @@ export default function HowItWorks() {
 
         {/* ── Steps ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="border-2 border-black rounded-2xl p-6 shadow-[4px_4px_0px_#000] bg-white hover:shadow-[2px_2px_0px_#000] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 cursor-default"
-            >
-              <div className="flex items-start gap-4">
-                <span className="font-mono text-xs font-bold text-gray-400 mt-1 shrink-0 tracking-widest">
-                  {step.number}
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">{step.icon}</span>
-                    <h3 className="font-black text-base tracking-tight text-black">
-                      {step.title}
-                    </h3>
+          {steps.map((step, idx) => {
+            const active = activeStep === idx;
+            return (
+              <button
+                type="button"
+                key={step.number}
+                onClick={() => setActiveStep(idx)}
+                data-sound={
+                  step.kind === "folder"
+                    ? "folder"
+                    : step.kind === "bot"
+                      ? "chime"
+                      : "pop"
+                }
+                className="border-2 border-black rounded-2xl p-6 shadow-[4px_4px_0px_#000] bg-white hover:shadow-[2px_2px_0px_#000] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 cursor-pointer text-left"
+                style={{ backgroundColor: active ? step.bg : "#FFFFFF" }}
+              >
+                <div className="flex items-start gap-4">
+                  <span className="font-mono text-xs font-bold text-black/50 mt-1 shrink-0 tracking-widest">
+                    {step.number}
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <StepInteractiveSvg kind={step.kind} active={active} />
+                      <h3 className="font-black text-base tracking-tight text-black">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="font-mono text-sm text-gray-700 leading-relaxed">
+                      {step.description}
+                    </p>
                   </div>
-                  <p className="font-mono text-sm text-gray-600 leading-relaxed">
-                    {step.description}
-                  </p>
                 </div>
-              </div>
-            </div>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

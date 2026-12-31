@@ -9,6 +9,7 @@ import NotificationBar, {
 } from "@/components/notification-bar";
 import tokenSet from "@/lib/tokenset";
 import RouteProtector from "@/middleware/routematcher";
+import { KineqLoadingState } from "@/components/ui/wandering-eyes";
 
 export default function OngoingPage() {
   const [shareOpen, setShareOpen] = useState(false);
@@ -199,7 +200,7 @@ export default function OngoingPage() {
 
       {/* Ongoing Items or Empty State */}
       {loading ? (
-        <div className="text-center text-gray-500 font-mono">Loading...</div>
+        <KineqLoadingState />
       ) : filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item) => (

@@ -7,6 +7,8 @@ import Header from "../components/header";
 import Footer from "../components/footer";
 import ChatWidget from "../components/ChatWidget";
 import NotificationReminder from "../components/NotificationReminder";
+import { KineqSoundProvider } from "../components/KineqSoundProvider";
+import { ClickSpark } from "../components/ui/ClickSpark";
 
 import {
   getOneSignalBootstrapScript,
@@ -120,6 +122,10 @@ export default function RootLayout({
         <NotificationReminder />
 
         <ChatWidget />
+
+        <KineqSoundProvider />
+
+        <ClickSpark />
       </body>
     </html>
   );

@@ -1,16 +1,41 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { LogIn, LogOut } from "lucide-react";
+import { LogIn, LogOut, Volume2, VolumeX } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  isSoundEnabled,
+  playKineqSound,
+  setSoundEnabled,
+} from "@/lib/kineq-sounds";
 
 export function UserMenu() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentTab, setCurrentTab] = useState<string>("home");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    setSoundOn(isSoundEnabled());
+    const onSoundChanged = (e: Event) => {
+      const detail = (e as CustomEvent<boolean>).detail;
+      if (typeof detail === "boolean") setSoundOn(detail);
+    };
+    window.addEventListener("kineqSoundChanged", onSoundChanged);
+    return () => window.removeEventListener("kineqSoundChanged", onSoundChanged);
+  }, []);
+
+  function handleToggleSound() {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    if (next) {
+      playKineqSound("chime", true);
+    }
+  }
 
   function isAccessTokenValid(storedToken?: string) {
     if (!storedToken || typeof storedToken !== "string") return false;
@@ -112,6 +137,21 @@ export function UserMenu() {
 
   return (
     <div className="flex items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        onClick={handleToggleSound}
+        data-sound="none"
+        aria-label={soundOn ? "Mute click sounds" : "Enable click sounds"}
+        title={soundOn ? "Cute sounds on (tap to mute)" : "Sounds muted (tap to unmute)"}
+        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border-2 border-black bg-white text-black shadow-[2px_2px_0_0_rgba(0,0,0,0.9)] transition-colors duration-150 hover:bg-[#FEF3C7] sm:h-10 sm:w-10 sm:rounded-xl"
+      >
+        {soundOn ? (
+          <Volume2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        ) : (
+          <VolumeX className="h-3.5 w-3.5 text-black/45 sm:h-4 sm:w-4" />
+        )}
+      </button>
+
       {/* Centered Tab Selector (only after login) */}
       {isLoggedIn && (
         <div className="relative" ref={dropdownRef}>

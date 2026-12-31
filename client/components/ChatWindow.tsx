@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect, startTransition } from "react";
 import { X, Send } from "lucide-react";
 import tokenSet from "@/lib/tokenset";
+import { WanderingEyes } from "@/components/ui/wandering-eyes";
 
 type BotResult = {
   title: string;
@@ -176,11 +177,8 @@ export default function ChatWindow({
             ))}
             {isBotTyping && (
               <div className="flex justify-start">
-                <div className="px-3 py-2 rounded-xl border-2 bg-yellow-100 border-yellow-400 text-black max-w-[80%] text-sm whitespace-pre-line animate-pulse">
-                  <span className="inline-block w-2 h-2 bg-black rounded-full mr-1 animate-bounce"></span>
-                  <span className="inline-block w-2 h-2 bg-black rounded-full mr-1 animate-bounce delay-150"></span>
-                  <span className="inline-block w-2 h-2 bg-black rounded-full animate-bounce delay-300"></span>
-                  <span className="ml-2">Working</span>
+                <div className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 bg-yellow-100 border-yellow-400 text-black max-w-[80%] text-sm">
+                  <WanderingEyes className="h-6 w-[54px] [--eye-color:#FFFFFF]" />
                 </div>
               </div>
             )}

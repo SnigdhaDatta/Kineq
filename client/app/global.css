@@ -275,6 +275,15 @@
 }
 
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes spin-glow {
   0% { --glow-angle: 0deg; }
   100% { --glow-angle: 360deg; }

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import tokenSet from "@/lib/tokenset";
 import SharedFolderJoinButton from "@/components/SharedFolderJoinButton";
+import { KineqLoadingState } from "@/components/ui/wandering-eyes";
 
 export default function OngoingPublicPage() {
   const [ongoing, setOngoing] = useState<
@@ -95,7 +96,7 @@ export default function OngoingPublicPage() {
 
       {/* Items */}
       {loading ? (
-        <div className="text-center text-gray-500 font-mono">Loading...</div>
+        <KineqLoadingState />
       ) : ongoing.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ongoing.map((item) => (

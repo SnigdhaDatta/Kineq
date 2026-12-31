@@ -22,6 +22,7 @@ import tokenSet from "@/lib/tokenset";
 import NotificationBar, {
   type NotificationType,
 } from "@/components/notification-bar";
+import { KineqLoadingState } from "@/components/ui/wandering-eyes";
 
 interface Drama {
   _id: string;
@@ -328,7 +329,7 @@ export default function CompletedFolderPage() {
 
       {/* Dramas or Empty State */}
       {loading ? (
-        <div className="text-center text-gray-500 font-mono">Loading...</div>
+        <KineqLoadingState />
       ) : filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item, idx) => (
