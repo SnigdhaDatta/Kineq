@@ -15,11 +15,11 @@ export default function LandingPage() {
       <ProductHuntBadge />
       <div className="w-full overflow-x-hidden bg-[#FAF9F5] text-black">
         {/* ══════════════ HERO SECTION ══════════════ */}
-        <section className="relative flex w-full flex-col items-center overflow-hidden px-4 pb-0 pt-28 sm:pt-32">
+        <section className="relative flex w-full flex-col items-center overflow-hidden pb-0 pt-28 sm:pt-32">
           <KineqHeroOrbitalBg />
           <KineqHeroStickers />
 
-          <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+          <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-col items-center px-4 text-center">
             <div className="rounded-full border-2 border-black bg-white/95 px-3.5 py-1 shadow-[3px_3px_0px_#000]">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 sm:text-[11px]">
                 ⚙ v1 is live

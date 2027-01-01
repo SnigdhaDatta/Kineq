@@ -56,7 +56,6 @@ export default function CompletedFolderPublicPage() {
           ),
         );
         setFolderName(data.foldername || "");
-        console.log(folderName);
       }
     } catch (err: unknown) {
       setError((err as Error).message);
@@ -64,7 +63,7 @@ export default function CompletedFolderPublicPage() {
     } finally {
       setLoading(false);
     }
-  }, [folderId, completedSharedId, router]);
+  }, [folderId, completedSharedId]);
 
   useEffect(() => {
     fetchDramas();

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface LinkPreviewCardProps {
   title?: string;
@@ -25,9 +26,12 @@ const LinkPreviewCard: React.FC<LinkPreviewCardProps> = ({
     >
       <div className="flex gap-3 items-center">
         {image && (
-          <img
+          <Image
             src={image}
             alt={title || url}
+            width={56}
+            height={56}
+            unoptimized
             className="w-14 h-14 rounded-xl object-cover border-2 border-black bg-muted flex-shrink-0"
           />
         )}

@@ -67,9 +67,11 @@ const FAQ_DATA = [
 function VerticalRoadRail({
   side,
   prefersReduced,
+  hideAtIntermediate = false,
 }: {
   side: "left" | "right";
   prefersReduced: boolean | null;
+  hideAtIntermediate?: boolean;
 }) {
   const bowPath =
     side === "left"
@@ -79,9 +81,11 @@ function VerticalRoadRail({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-y-0 hidden w-[10.333333%] lg:block ${
-        side === "left" ? "left-0" : "right-0"
-      }`}
+      className={`pointer-events-none absolute inset-y-0 z-0 w-[124px] min-[1200px]:w-[10.333333%] ${
+        side === "left"
+          ? "left-0"
+          : "right-[calc(100%-1200px)] min-[1200px]:right-0"
+      } ${hideAtIntermediate ? "hidden min-[1200px]:block" : "block"}`}
     >
       <svg
         viewBox="0 0 124 280"
@@ -150,8 +154,13 @@ function RoundedRoadTurn({
   const readableId = `${textPathId}-read`;
 
   return (
-    <div className="relative z-10 hidden w-full lg:block">
-      <svg viewBox="0 0 1200 220" className="block h-auto w-full overflow-visible" role="img" aria-label={`Interactive rounded highway bend ${label}`}>
+    <div className="relative z-10 block h-[220px] w-full">
+      <svg
+        viewBox="0 0 1200 220"
+        className="block h-[220px] w-[1200px] max-w-none overflow-visible min-[1200px]:h-auto min-[1200px]:w-full"
+        role="img"
+        aria-label={`Interactive rounded highway bend ${label}`}
+      >
         <defs>
           <path id={textPathId} d={pathD} />
           <path id={readableId} d={readableTextD} />
@@ -248,7 +257,9 @@ export function KineqRoadShowcase() {
   const prefersReduced = useReducedMotion();
   const [boxEjected, setBoxEjected] = useState(true);
   const [activeFolderIdx, setActiveFolderIdx] = useState(0);
-  const [folderDropPhase, setFolderDropPhase] = useState<"hover" | "inside">("hover");
+  const [folderDropPhase, setFolderDropPhase] = useState<"hover" | "inside">(
+    "hover",
+  );
   const [activeAi, setActiveAi] = useState(0);
   const [botSmile, setBotSmile] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
@@ -387,27 +398,16 @@ export function KineqRoadShowcase() {
   return (
     <section
       id="road-journey"
-      className="relative w-full overflow-hidden bg-[#FAF9F5] pb-20"
+      className="relative w-full overflow-clip bg-[#FAF9F5] pb-20"
     >
-      {/* Mobile simple marquee strip */}
-      <div className="mx-4 mb-10 flex items-center overflow-hidden rounded-2xl border-2 border-black bg-black py-2.5 text-white shadow-[4px_4px_0px_#000] lg:hidden">
-        <div className="flex w-max animate-[marquee_20s_linear_infinite] whitespace-nowrap font-mono text-xs font-bold tracking-widest">
-          <span>{ROAD_MARQUEE}</span>
-          <span>{ROAD_MARQUEE}</span>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-[1200px] px-4 lg:px-0">
+      <div className="mx-auto max-w-[1200px] px-4 min-[1200px]:px-0">
         {/* ═══════════════════════════════════════════════════════ */}
         {/* BAND 1 · ROAD ON LEFT, FEATURES 01 + 02 ON RIGHT */}
         {/* ═══════════════════════════════════════════════════════ */}
-        <div
-          id="road-features"
-          className="relative"
-        >
+        <div id="road-features" className="relative">
           <VerticalRoadRail side="left" prefersReduced={prefersReduced} />
 
-          <div className="grid grid-cols-1 gap-4 py-2 md:grid-cols-2 lg:pl-[10.5%] lg:pr-6">
+          <div className="relative z-10 grid grid-cols-1 gap-4 py-2 md:grid-cols-2 lg:pl-[10.5%] lg:pr-6">
             {/* Feature 01: Lifecycle */}
             <article className="flex flex-col justify-between rounded-3xl border-2 border-black bg-white p-4 shadow-[5px_5px_0px_#000] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0px_#000] sm:p-5">
               <div>
@@ -418,24 +418,27 @@ export function KineqRoadShowcase() {
                   Track shows across 3 intentional flows
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-gray-600 sm:text-sm">
-                  Keep upcoming Watchlist picks, Ongoing episodes, and Completed archives neatly separate:
+                  Keep upcoming Watchlist picks, Ongoing episodes, and Completed
+                  archives neatly separate:
                 </p>
 
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {(["Watchlist", "Ongoing", "Completed"] as const).map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setCategoryPreview(cat)}
-                      className={`cursor-pointer rounded-xl border-2 border-black px-3 py-1 font-mono text-xs font-bold transition-all ${
-                        categoryPreview === cat
-                          ? "bg-black text-white shadow-[2px_2px_0px_#555]"
-                          : "bg-[#FAF9F5] text-black hover:bg-[#FEF3C7]"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
+                  {(["Watchlist", "Ongoing", "Completed"] as const).map(
+                    (cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setCategoryPreview(cat)}
+                        className={`cursor-pointer rounded-xl border-2 border-black px-3 py-1 font-mono text-xs font-bold transition-all ${
+                          categoryPreview === cat
+                            ? "bg-black text-white shadow-[2px_2px_0px_#555]"
+                            : "bg-[#FAF9F5] text-black hover:bg-[#FEF3C7]"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -478,7 +481,13 @@ export function KineqRoadShowcase() {
                   role="img"
                   aria-label="Interactive completed folders box"
                 >
-                  <ellipse cx="164" cy="120" rx="108" ry="7" fill="rgba(0,0,0,0.12)" />
+                  <ellipse
+                    cx="164"
+                    cy="120"
+                    rx="108"
+                    ry="7"
+                    fill="rgba(0,0,0,0.12)"
+                  />
                   {FOLDERS.map((fold, idx) => {
                     const active = activeFolderIdx === idx;
                     const lift = boxEjected ? fold.yLift - (active ? 8 : 0) : 0;
@@ -500,7 +509,14 @@ export function KineqRoadShowcase() {
                             strokeWidth={active ? "2.4" : "1.8"}
                             strokeLinejoin="round"
                           />
-                          <text x={xOff + 12} y={yOff + 21} fill="#000" fontSize="9.5" fontWeight="800" fontFamily="monospace">
+                          <text
+                            x={xOff + 12}
+                            y={yOff + 21}
+                            fill="#000"
+                            fontSize="9.5"
+                            fontWeight="800"
+                            fontFamily="monospace"
+                          >
                             {fold.name}
                           </text>
                         </g>
@@ -513,7 +529,8 @@ export function KineqRoadShowcase() {
                                 folderDropPhase === "inside"
                                   ? `translate(${xOff + 42}px, ${yOff + 24}px)`
                                   : `translate(${xOff + 42}px, ${yOff - 16}px)`,
-                              transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+                              transition:
+                                "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
                             }}
                           >
                             <rect
@@ -526,17 +543,62 @@ export function KineqRoadShowcase() {
                               stroke="#000"
                               strokeWidth="1.8"
                             />
-                            <line x1="9" y1="10" x2="46" y2="10" stroke="#000" strokeWidth="1.8" strokeLinecap="round" />
-                            <line x1="9" y1="17" x2="36" y2="17" stroke="#6B7280" strokeWidth="1.6" strokeLinecap="round" />
+                            <line
+                              x1="9"
+                              y1="10"
+                              x2="46"
+                              y2="10"
+                              stroke="#000"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                            />
+                            <line
+                              x1="9"
+                              y1="17"
+                              x2="36"
+                              y2="17"
+                              stroke="#6B7280"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                            />
                           </g>
                         ) : null}
                       </g>
                     );
                   })}
-                  <path d="M 58 64 L 224 64 L 224 116 L 58 116 Z" fill="#FFFFFF" stroke="#000" strokeWidth="2.5" strokeLinejoin="round" />
-                  <path d="M 224 64 L 266 46 L 266 98 L 224 116 Z" fill="#99F6E4" stroke="#000" strokeWidth="2.5" strokeLinejoin="round" />
-                  <rect x="122" y="80" width="38" height="12" rx="6" fill="#FCE7F3" stroke="#000" strokeWidth="2" />
-                  <text x="141" y="106" textAnchor="middle" fill="#000" fontSize="8" fontWeight="800" fontFamily="monospace">
+                  <path
+                    d="M 58 64 L 224 64 L 224 116 L 58 116 Z"
+                    fill="#FFFFFF"
+                    stroke="#000"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M 224 64 L 266 46 L 266 98 L 224 116 Z"
+                    fill="#99F6E4"
+                    stroke="#000"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                  />
+                  <rect
+                    x="122"
+                    y="80"
+                    width="38"
+                    height="12"
+                    rx="6"
+                    fill="#FCE7F3"
+                    stroke="#000"
+                    strokeWidth="2"
+                  />
+                  <text
+                    x="141"
+                    y="106"
+                    textAnchor="middle"
+                    fill="#000"
+                    fontSize="8"
+                    fontWeight="800"
+                    fontFamily="monospace"
+                  >
                     COMPLETED ARCHIVE
                   </text>
                 </svg>
@@ -577,7 +639,7 @@ export function KineqRoadShowcase() {
         {/* BAND 2 · FEATURES 03, 04 & 05 ON LEFT, ROAD ON RIGHT */}
         {/* ═══════════════════════════════════════════════════════ */}
         <div className="relative">
-          <div className="grid grid-cols-1 gap-4 py-2 md:grid-cols-3 lg:pl-6 lg:pr-[10.5%]">
+          <div className="relative z-10 grid grid-cols-1 gap-4 py-2 md:grid-cols-3 lg:pl-6 lg:pr-[10.5%]">
             {/* Feature 03: Manual + Email Reminder Flying to Your Device */}
             <article className="flex flex-col justify-between gap-3 rounded-3xl border-2 border-black bg-[#FCE7F3] p-4 shadow-[5px_5px_0px_#000] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0px_#000] sm:p-5">
               <div>
@@ -588,7 +650,8 @@ export function KineqRoadShowcase() {
                   Easy manual tracking with weekly reminders
                 </h3>
                 <p className="mt-2 text-xs leading-5 text-black/75">
-                  No noisy recommendation feeds forcing trends—plus scheduled email and push reminders so Watchlist gems never gather dust.
+                  No noisy recommendation feeds forcing trends—plus scheduled
+                  email and push reminders so Watchlist gems never gather dust.
                 </p>
               </div>
               <button
@@ -616,7 +679,11 @@ export function KineqRoadShowcase() {
                   {/* Flying Mini Email Envelope */}
                   {!prefersReduced ? (
                     <g>
-                      <animateMotion dur="2.2s" repeatCount="indefinite" rotate="auto">
+                      <animateMotion
+                        dur="2.2s"
+                        repeatCount="indefinite"
+                        rotate="auto"
+                      >
                         <mpath href="#reminder-flight-path" />
                       </animateMotion>
                       <rect
@@ -679,7 +746,9 @@ export function KineqRoadShowcase() {
                     fontWeight="800"
                     fontFamily="monospace"
                   >
-                    {reminderDelivered ? "Watchlist ping delivered ✓" : "Weekly Watchlist Email"}
+                    {reminderDelivered
+                      ? "Watchlist ping delivered ✓"
+                      : "Weekly Watchlist Email"}
                   </text>
 
                   {/* Right: Laptop Device Icon receiving the reminder */}
@@ -722,8 +791,24 @@ export function KineqRoadShowcase() {
                     strokeWidth="1.1"
                     strokeLinejoin="round"
                   />
-                  <line x1="261" y1="22" x2="276" y2="22" stroke="#000" strokeWidth="1.6" strokeLinecap="round" />
-                  <line x1="261" y1="27" x2="272" y2="27" stroke="#6B7280" strokeWidth="1.4" strokeLinecap="round" />
+                  <line
+                    x1="261"
+                    y1="22"
+                    x2="276"
+                    y2="22"
+                    stroke="#000"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="261"
+                    y1="27"
+                    x2="272"
+                    y2="27"
+                    stroke="#6B7280"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
                   {/* Laptop Base / Keyboard Deck */}
                   <path
                     d="M 230 42 H 290 L 294 48 Q 294 51, 290 51 H 230 Q 226 51, 226 48 Z"
@@ -732,7 +817,15 @@ export function KineqRoadShowcase() {
                     strokeWidth="2"
                     strokeLinejoin="round"
                   />
-                  <line x1="253" y1="45.5" x2="267" y2="45.5" stroke="#000" strokeWidth="1.6" strokeLinecap="round" />
+                  <line
+                    x1="253"
+                    y1="45.5"
+                    x2="267"
+                    y2="45.5"
+                    stroke="#000"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
                   {/* Notification badge on top-right of laptop */}
                   <rect
                     x="277"
@@ -855,8 +948,22 @@ export function KineqRoadShowcase() {
                   ) : null}
 
                   {/* Bottom-left: AI Bot icon */}
-                  <line x1="28" y1="42" x2="28" y2="34" stroke="#000" strokeWidth="1.8" />
-                  <circle cx="28" cy="32" r="2.5" fill="#FEF3C7" stroke="#000" strokeWidth="1.5" />
+                  <line
+                    x1="28"
+                    y1="42"
+                    x2="28"
+                    y2="34"
+                    stroke="#000"
+                    strokeWidth="1.8"
+                  />
+                  <circle
+                    cx="28"
+                    cy="32"
+                    r="2.5"
+                    fill="#FEF3C7"
+                    stroke="#000"
+                    strokeWidth="1.5"
+                  />
                   <rect
                     x="10"
                     y="42"
@@ -950,7 +1057,8 @@ export function KineqRoadShowcase() {
                   Share lists when friends ask
                 </h3>
                 <p className="mt-1.5 text-xs leading-5 text-black/75">
-                  Send your Watchlist, Ongoing, or Completed folder link when someone asks what to watch.
+                  Send your Watchlist, Ongoing, or Completed folder link when
+                  someone asks what to watch.
                 </p>
               </div>
 
@@ -988,10 +1096,23 @@ export function KineqRoadShowcase() {
                   >
                     {shareCopied ? "Got your list! ★" : "Any drama recs?"}
                   </text>
-                  <circle cx="32" cy="50" r="10" fill="#EDE9FE" stroke="#000" strokeWidth="1.8" />
+                  <circle
+                    cx="32"
+                    cy="50"
+                    r="10"
+                    fill="#EDE9FE"
+                    stroke="#000"
+                    strokeWidth="1.8"
+                  />
                   <circle cx="29" cy="49" r="1.3" fill="#000" />
                   <circle cx="35" cy="49" r="1.3" fill="#000" />
-                  <path d="M 29 54 Q 32 56, 35 54" fill="none" stroke="#000" strokeWidth="1.4" strokeLinecap="round" />
+                  <path
+                    d="M 29 54 Q 32 56, 35 54"
+                    fill="none"
+                    stroke="#000"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
                   <text
                     x="32"
                     y="75"
@@ -1064,12 +1185,37 @@ export function KineqRoadShowcase() {
                   >
                     {shareCopied ? "Link shared! ✓" : "Here’s my list!"}
                   </text>
-                  <circle cx="246" cy="50" r="11" fill="#D1FAE5" stroke="#000" strokeWidth="1.8" />
+                  <circle
+                    cx="246"
+                    cy="50"
+                    r="11"
+                    fill="#D1FAE5"
+                    stroke="#000"
+                    strokeWidth="1.8"
+                  />
                   {/* Happy smiling eyes & grin */}
-                  <path d="M 240 48 Q 242 45, 244 48 M 248 48 Q 250 45, 252 48" fill="none" stroke="#000" strokeWidth="1.4" strokeLinecap="round" />
-                  <path d="M 242 53 Q 246 57, 250 53" fill="none" stroke="#000" strokeWidth="1.6" strokeLinecap="round" />
+                  <path
+                    d="M 240 48 Q 242 45, 244 48 M 248 48 Q 250 45, 252 48"
+                    fill="none"
+                    stroke="#000"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 242 53 Q 246 57, 250 53"
+                    fill="none"
+                    stroke="#000"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
                   {/* Joyful sparkle next to happy you */}
-                  <text x="262" y="42" fill="#000" fontSize="9" fontWeight="900">
+                  <text
+                    x="262"
+                    y="42"
+                    fill="#000"
+                    fontSize="9"
+                    fontWeight="900"
+                  >
                     ✦
                   </text>
                   <text
@@ -1101,13 +1247,10 @@ export function KineqRoadShowcase() {
         {/* ═══════════════════════════════════════════════════════ */}
         {/* BAND 3 · ROAD ON LEFT, HOW IT WORKS ON RIGHT */}
         {/* ═══════════════════════════════════════════════════════ */}
-        <div
-          id="road-how-it-works"
-          className="relative"
-        >
+        <div id="road-how-it-works" className="relative">
           <VerticalRoadRail side="left" prefersReduced={prefersReduced} />
 
-          <div className="grid grid-cols-1 items-center gap-4 py-2 md:grid-cols-2 lg:pl-[10.5%] lg:pr-6">
+          <div className="relative z-10 grid grid-cols-1 items-center gap-4 py-2 md:grid-cols-2 lg:pl-[10.5%] lg:pr-6">
             <div className="rounded-3xl border-2 border-black bg-black p-6 text-white shadow-[6px_6px_0px_#555]">
               <span className="inline-block rounded-full border border-white/40 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#FEF3C7]">
                 ✦ How It Works
@@ -1186,7 +1329,8 @@ export function KineqRoadShowcase() {
                     style={{
                       transform: `translate(${howArrowX}px, 54px)`,
                       opacity: howArrowVisible ? 1 : 0,
-                      transition: "transform 500ms ease-in-out, opacity 120ms ease",
+                      transition:
+                        "transform 500ms ease-in-out, opacity 120ms ease",
                     }}
                     aria-hidden="true"
                   >
@@ -1269,11 +1413,8 @@ export function KineqRoadShowcase() {
         {/* ═══════════════════════════════════════════════════════ */}
         {/* BAND 4 · FULL-WIDTH FAQS ON LEFT, ROAD ON RIGHT */}
         {/* ═══════════════════════════════════════════════════════ */}
-        <div
-          id="road-faq"
-          className="relative"
-        >
-          <div className="py-2 lg:pl-6 lg:pr-[10.5%]">
+        <div id="road-faq" className="relative">
+          <div className="relative z-10 py-2 lg:px-6 min-[1200px]:pl-6 min-[1200px]:pr-[10.5%]">
             <div className="mx-auto max-w-4xl">
               <div className="mb-5 flex flex-col items-center gap-2 text-center">
                 <span className="rounded-full border-2 border-black bg-[#EDE9FE] px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black">
@@ -1308,7 +1449,9 @@ export function KineqRoadShowcase() {
                         <ChevronDown
                           className="h-5 w-5 shrink-0 text-black transition-transform duration-300"
                           style={{
-                            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                            transform: isOpen
+                              ? "rotate(180deg)"
+                              : "rotate(0deg)",
                           }}
                         />
                       </button>
@@ -1324,16 +1467,20 @@ export function KineqRoadShowcase() {
             </div>
           </div>
 
-          <VerticalRoadRail side="right" prefersReduced={prefersReduced} />
+          <VerticalRoadRail
+            side="right"
+            prefersReduced={prefersReduced}
+            hideAtIntermediate
+          />
         </div>
 
         {/* ═══════════════════════════════════════════════════════ */}
-        {/* FINAL ROAD ENTRY INTO THE RIGHT SIDE OF "READY TO WATCH?" BOX */}
+        {/* FINAL ROAD ENTRY INTO THE RIGHT SIDE OF "READY TO WATCH?" BOX (>= 1200px) */}
         {/* ═══════════════════════════════════════════════════════ */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 130"
-          className="pointer-events-none relative z-10 hidden h-auto w-full overflow-visible lg:block"
+          className="pointer-events-none relative z-10 hidden h-auto w-full overflow-visible min-[1200px]:block"
         >
           <path
             d="M 1138 0 C 1138 82, 1096 112, 1008 112 Q 940 114, 875 112"
@@ -1368,46 +1515,55 @@ export function KineqRoadShowcase() {
           </path>
         </svg>
 
-        {/* Ready to Watch Smarter? Final Signpost Box (road connects cleanly into its RIGHT edge) */}
-        <div className="relative z-20 mx-auto -mt-12 flex max-w-2xl flex-col items-center rounded-3xl border-2 border-black bg-white px-6 py-12 text-center shadow-[8px_8px_0px_#000] sm:px-10 lg:-mt-20">
-          <span className="rounded-full border-2 border-black bg-[#FCE7F3] px-4 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-black shadow-[2px_2px_0px_#000]">
-            ✦ Ready to start?
-          </span>
+        {/* Ready to Watch Smarter? Final Signpost Box (road connects cleanly into its RIGHT edge on >= 1200px) */}
+        <div className="relative mx-auto mt-10 max-w-2xl min-[1200px]:!-mt-20">
 
-          <h2
-            className="mt-5 font-black tracking-tighter text-black"
-            style={{ fontSize: "clamp(2.1rem, 5.5vw, 3.6rem)", lineHeight: 1.05 }}
-          >
-            Ready to watch{" "}
-            <span className="font-serif italic">smarter?</span>
-          </h2>
+          <div className="relative z-20 flex flex-col items-center rounded-3xl border-2 border-black bg-white px-6 py-12 text-center shadow-[8px_8px_0px_#000] sm:px-10">
+            <span className="rounded-full border-2 border-black bg-[#FCE7F3] px-4 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-black shadow-[2px_2px_0px_#000]">
+              ✦ Ready to start?
+            </span>
 
-          <p className="mt-3 max-w-md text-sm leading-6 text-gray-600 sm:text-base">
-            Join Kineq and keep every K-drama, anime, and movie sorted across Watchlist, Ongoing, and Completed folders. Free. Always.
-          </p>
+            <h2
+              className="mt-5 font-black tracking-tighter text-black"
+              style={{
+                fontSize: "clamp(2.1rem, 5.5vw, 3.6rem)",
+                lineHeight: 1.05,
+              }}
+            >
+              Ready to watch <span className="font-serif italic">smarter?</span>
+            </h2>
 
-          <div className="mt-7">
-            <Link href="/signup">
-              <div className="relative inline-block">
-                <span className="glow-animate absolute -inset-0.5 rounded-2xl opacity-75 blur-[6px]" />
-                <span className="glow-animate absolute -inset-0.5 rounded-2xl p-[1.5px]" />
-                <button
-                  type="button"
-                  className="relative flex cursor-pointer items-center gap-2 rounded-2xl bg-black px-8 py-4 text-base font-bold tracking-wide text-white"
+            <p className="mt-3 max-w-md text-sm leading-6 text-gray-600 sm:text-base">
+              Join Kineq and keep every K-drama, anime, and movie sorted across
+              Watchlist, Ongoing, and Completed folders. Free. Always.
+            </p>
+
+            <div className="mt-7">
+              <Link href="/signup">
+                <div className="relative inline-block">
+                  <span className="glow-animate absolute -inset-0.5 rounded-2xl opacity-75 blur-[6px]" />
+                  <span className="glow-animate absolute -inset-0.5 rounded-2xl p-[1.5px]" />
+                  <button
+                    type="button"
+                    className="relative flex cursor-pointer items-center gap-2 rounded-2xl bg-black px-8 py-4 text-base font-bold tracking-wide text-white"
+                  >
+                    Get Started <ArrowUpRight className="h-5 w-5" />
+                  </button>
+                </div>
+              </Link>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-gray-600">
+              {["No credit card", "No ads", "Free forever"].map((perk) => (
+                <span
+                  key={perk}
+                  className="flex items-center gap-1.5 font-bold text-black"
                 >
-                  Get Started <ArrowUpRight className="h-5 w-5" />
-                </button>
-              </div>
-            </Link>
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-gray-600">
-            {["No credit card", "No ads", "Free forever"].map((perk) => (
-              <span key={perk} className="flex items-center gap-1.5 font-bold text-black">
-                <CheckCircle2 className="h-3.5 w-3.5 text-black" />
-                {perk}
-              </span>
-            ))}
+                  <CheckCircle2 className="h-3.5 w-3.5 text-black" />
+                  {perk}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

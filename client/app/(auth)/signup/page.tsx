@@ -82,7 +82,7 @@ export default function SignupPage() {
           router.push("/watchlist");
         }, 1200);
       }
-    } catch (err) {
+    } catch {
       setError("Signup failed. Please try again.");
     } finally {
       setLoading(false);
@@ -120,7 +120,7 @@ export default function SignupPage() {
         setOtpSent(true);
         setOtpTimer(120);
       }
-    } catch (err) {
+    } catch {
       setError("Failed to send OTP. Please try again.");
       setOtpSent(false);
       setOtpTimer(0);
@@ -175,7 +175,7 @@ export default function SignupPage() {
         setOtpSent(false);
         setOtpTimer(0);
       }
-    } catch (err) {
+    } catch {
       setError("OTP verification failed. Please try again.");
       setEmailVerified(false);
     } finally {

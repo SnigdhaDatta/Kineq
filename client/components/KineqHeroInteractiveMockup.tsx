@@ -106,7 +106,13 @@ const TOUR_SCENES = [
 
 function ZigzagUnderline() {
   return (
-    <svg width="60" height="8" viewBox="0 0 60 8" className="-mt-1" aria-hidden="true">
+    <svg
+      width="60"
+      height="8"
+      viewBox="0 0 60 8"
+      className="-mt-1"
+      aria-hidden="true"
+    >
       <polyline
         points="0,6 8,2 16,6 24,2 32,6 40,2 48,6 56,2"
         fill="none"
@@ -314,7 +320,7 @@ export function KineqHeroInteractiveMockup() {
     const typeText = async (
       text: string,
       setter: (val: string) => void,
-      speedMs = 58
+      speedMs = 58,
     ) => {
       for (let i = 1; i <= text.length; i += 1) {
         if (cancelled) return;
@@ -352,7 +358,10 @@ export function KineqHeroInteractiveMockup() {
         triggerClick();
         setAddingMode(false);
         setTypedAddName("");
-        setWatchlist([{ id: "lovely", name: "Lovely Runner" }, ...INITIAL_WATCHLIST]);
+        setWatchlist([
+          { id: "lovely", name: "Lovely Runner" },
+          ...INITIAL_WATCHLIST,
+        ]);
         setToastMsg("Added to watchlist successfully!");
 
         /* ── Move Watchlist -> Ongoing & Switch via UserMenu ── */
@@ -482,7 +491,10 @@ export function KineqHeroInteractiveMockup() {
         triggerClick();
         setAddingMode(false);
         setTypedAddName("");
-        setFolders([{ id: "f-new", name: "2026 Favorites", items: [] }, ...INITIAL_FOLDERS]);
+        setFolders([
+          { id: "f-new", name: "2026 Favorites", items: [] },
+          ...INITIAL_FOLDERS,
+        ]);
         setToastMsg("Folder added successfully!");
 
         await wait(850);
@@ -566,7 +578,14 @@ export function KineqHeroInteractiveMockup() {
       cancelled = true;
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [isPlaying, prefersReduced, runCycle, moveCursorTo, resetToScene, triggerClick]);
+  }, [
+    isPlaying,
+    prefersReduced,
+    runCycle,
+    moveCursorTo,
+    resetToScene,
+    triggerClick,
+  ]);
 
   const activeFolder = folders.find((f) => f.id === openFolderId) ?? null;
 
@@ -578,9 +597,9 @@ export function KineqHeroInteractiveMockup() {
   const shareUrl = `https://kin-eq.snowpie.me/share/completed/${openFolderId ?? "f1"}/k9x2m`;
 
   return (
-    <div className="relative z-20 mx-auto mt-7 w-full max-w-[1200px] px-2 lg:px-0">
-      {/* Video-like Product Tour Frame (clipped cleanly along the curved road divider on lg+) */}
-      <div className="relative z-20 mx-auto w-full max-w-[900px] pb-3 lg:pb-0 lg:[clip-path:polygon(0_0,102%_0,102%_calc(100%-10px),82%_calc(100%-5px),50%_calc(100%-20px),17%_calc(100%-34px),0_calc(100%-4px))]">
+    <div className="relative z-20 mx-auto mt-7 w-full max-w-[1200px] px-4 min-[1200px]:px-0">
+      {/* Video-like Product Tour Frame (HEAD clip-path retained on >= 1200px; clean full border below 1200px) */}
+      <div className="relative z-20 mx-auto w-[calc(100%-48px)] max-w-[900px] pb-0 sm:w-[calc(100%-88px)] min-[1200px]:w-full min-[1200px]:[clip-path:polygon(0_0,102%_0,102%_calc(100%-10px),82%_calc(100%-5px),50%_calc(100%-20px),17%_calc(100%-34px),0_calc(100%-4px))]">
         <div
           ref={frameRef}
           className="relative overflow-hidden rounded-2xl border-2 border-black bg-white shadow-[6px_6px_0px_#000]"
@@ -598,7 +617,10 @@ export function KineqHeroInteractiveMockup() {
 
             <div className="flex items-center gap-2">
               {/* Scene progress pills */}
-              <div className="hidden items-center gap-1 sm:flex" aria-label="Tour chapters">
+              <div
+                className="hidden items-center gap-1 sm:flex"
+                aria-label="Tour chapters"
+              >
                 {TOUR_SCENES.map((s) => (
                   <button
                     key={s.id}
@@ -626,7 +648,9 @@ export function KineqHeroInteractiveMockup() {
                     return !p;
                   });
                 }}
-                aria-label={isPlaying ? "Pause product tour" : "Play product tour"}
+                aria-label={
+                  isPlaying ? "Pause product tour" : "Play product tour"
+                }
                 className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-black bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-black hover:bg-black hover:text-white"
               >
                 {isPlaying ? (
@@ -650,7 +674,9 @@ export function KineqHeroInteractiveMockup() {
               <div className="rounded-xl border-2 border-green-500 bg-white text-green-600 shadow-lg">
                 <div className="flex items-start gap-2.5 p-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                  <p className="flex-1 font-mono text-xs leading-4">{toastMsg}</p>
+                  <p className="flex-1 font-mono text-xs leading-4">
+                    {toastMsg}
+                  </p>
                   <X className="h-3.5 w-3.5 shrink-0" />
                 </div>
               </div>
@@ -757,7 +783,9 @@ export function KineqHeroInteractiveMockup() {
                       </span>
                     ) : (
                       <span className="text-gray-300">
-                        {tab === "completed" ? "Folder Name" : "Drama/Series Name"}
+                        {tab === "completed"
+                          ? "Folder Name"
+                          : "Drama/Series Name"}
                       </span>
                     )}
                   </div>
@@ -779,7 +807,9 @@ export function KineqHeroInteractiveMockup() {
                     className="flex items-center gap-1.5 rounded-xl border-2 border-black bg-black px-4 py-2 text-sm font-bold text-white shadow"
                   >
                     <Plus className="h-4 w-4" />
-                    <span>{tab === "completed" && !activeFolder ? "Folder" : "Add"}</span>
+                    <span>
+                      {tab === "completed" && !activeFolder ? "Folder" : "Add"}
+                    </span>
                   </div>
 
                   <div className="relative w-56 sm:w-64">
@@ -1027,7 +1057,9 @@ export function KineqHeroInteractiveMockup() {
                         <span className="ml-0.5 inline-block h-3.5 w-[1.5px] animate-pulse bg-black align-middle" />
                       </span>
                     ) : (
-                      <span className="text-gray-400">Ask for recommendations...</span>
+                      <span className="text-gray-400">
+                        Ask for recommendations...
+                      </span>
                     )}
                   </div>
                   <div
@@ -1053,7 +1085,12 @@ export function KineqHeroInteractiveMockup() {
             <motion.div
               aria-hidden="true"
               animate={{ x: cursorPos.x, y: cursorPos.y }}
-              transition={{ type: "spring", stiffness: 185, damping: 24, mass: 0.7 }}
+              transition={{
+                type: "spring",
+                stiffness: 185,
+                damping: 24,
+                mass: 0.7,
+              }}
               className="pointer-events-none absolute left-0 top-0 z-[60]"
             >
               {clickRippleKey > 0 ? (
@@ -1084,11 +1121,54 @@ export function KineqHeroInteractiveMockup() {
         </div>
       </div>
 
-      {/* Round Snake Road acting as divider across the bottom of the 900px preview box (matches MILE snake curves below) */}
+      {/* <= 1199px Snake Road Outlet: enters from right of screen, tucks beneath the z-20 preview card, then sweeps in an S-wave like the step curves into left rail (x=62) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1000 185"
+        preserveAspectRatio="none"
+        className="pointer-events-none relative z-10 ml-[62px] -mt-[36px] block h-[178px] w-[calc(100%-62px)] overflow-visible sm:-mt-[42px] sm:h-[195px] min-[1200px]:hidden"
+      >
+        <path
+          d="M 1060 22 C 920 22, 840 92, 690 118 C 520 148, 360 72, 180 86 C 60 95, 0 120, 0 185 L 0 189"
+          fill="none"
+          stroke="#000000"
+          strokeWidth="44"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="butt"
+        />
+        <path
+          d="M 1060 22 C 920 22, 840 92, 690 118 C 520 148, 360 72, 180 86 C 60 95, 0 120, 0 185 L 0 189"
+          fill="none"
+          stroke="#141414"
+          strokeWidth="36"
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="butt"
+        />
+        <path
+          d="M 1060 22 C 920 22, 840 92, 690 118 C 520 148, 360 72, 180 86 C 60 95, 0 120, 0 185 L 0 189"
+          fill="none"
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="2.4"
+          vectorEffect="non-scaling-stroke"
+          strokeDasharray="12 12"
+        >
+          {!prefersReduced && (
+            <animate
+              attributeName="stroke-dashoffset"
+              from="0"
+              to="-48"
+              dur="1.6s"
+              repeatCount="indefinite"
+            />
+          )}
+        </path>
+      </svg>
+
+      {/* >= 1200px Round Snake Road retained from committed HEAD */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1200 220"
-        className="pointer-events-none relative z-30 hidden h-auto w-full overflow-visible lg:-mt-[9.33%] lg:block"
+        className="pointer-events-none relative z-30 hidden h-auto w-full overflow-visible min-[1200px]:-mt-[9.33%] min-[1200px]:block"
       >
         <defs>
           <path

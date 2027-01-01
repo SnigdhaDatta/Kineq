@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function ProductHuntBadge() {
   return (
     <div
@@ -17,10 +19,11 @@ export default function ProductHuntBadge() {
         rel="noopener noreferrer"
         aria-label="View Kineq on Product Hunt"
       >
-        <img
+        <Image
           alt="Kineq - Your AI-Powered Watchlist Organizer cum Tracker | Product Hunt"
-          width="210"
-          height="45"
+          width={210}
+          height={45}
+          unoptimized
           src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1171559&theme=neutral&t=1781446256364"
         />
       </a>

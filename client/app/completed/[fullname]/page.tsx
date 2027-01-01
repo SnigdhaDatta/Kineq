@@ -37,7 +37,6 @@ export default function CompletedFolderPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [link, setLink] = useState("");
-  const [message, setMessage] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editValue, setEditValue] = useState("");
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -90,7 +89,6 @@ export default function CompletedFolderPage() {
           return;
         }
         setError(data.error || data.message);
-        setMessage("");
         setDramas([]);
         return;
       }

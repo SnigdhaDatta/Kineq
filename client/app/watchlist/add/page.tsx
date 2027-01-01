@@ -7,7 +7,7 @@ import RouteProtector from "@/middleware/routematcher";
 
 export default function AddWatchlistPage() {
   const [name, setName] = useState("");
-  const [coverImage, setCoverImage] = useState("");
+  const coverImage = "";
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const router = useRouter();

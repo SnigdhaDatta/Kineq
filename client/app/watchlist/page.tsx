@@ -73,37 +73,6 @@ export default function WatchlistPage() {
     item.name.toLowerCase().includes(search.toLowerCase()),
   );
 
-  const fetchWatchlistIDs = useCallback(async () => {
-    const appData = JSON.parse(localStorage.getItem("kineq") || "{}");
-    const accessToken = appData.accesstoken;
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/watchlist/ids`,
-        {
-          method: "GET",
-          credentials: "include",
-          //in get request you usually don’t need to include "Content-Type": "application/json" because you are not sending a request body—only receiving data.
-          headers: { Authorization: accessToken || "" },
-        },
-      );
-      const newAccessToken = res.headers?.get("Authorization");
-      if (newAccessToken && newAccessToken !== accessToken)
-        tokenSet(newAccessToken);
-      const data = await res.json();
-      if (!res.ok) {
-        if (data.error === "REFRESH_EXPIRED") {
-          localStorage.removeItem("kineq");
-          router.push("/login");
-          return;
-        }
-        return [];
-      }
-      return data || [];
-    } catch {
-      return [];
-    }
-  }, [router]);
-
   const createShareLink = useCallback(async () => {
     setLoading(true);
     setError("");

@@ -48,7 +48,7 @@ export default function WatchlistPublicPage() {
     } finally {
       setLoading(false);
     }
-  }, [router, watchlistSharedId]);
+  }, [watchlistSharedId]);
 
   useEffect(() => {
     fetchWatchlist();

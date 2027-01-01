@@ -48,7 +48,7 @@ export default function OngoingPublicPage() {
     } finally {
       setLoading(false);
     }
-  }, [router, ongoingSharedId]);
+  }, [ongoingSharedId]);
 
   useEffect(() => {
     fetchOngoing();
